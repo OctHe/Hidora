@@ -31,7 +31,8 @@ function! PackInit() abort
 
   " starsearch: Enhanced star keymapping. Avoid jumping to next
   call minpac#add('vim-scripts/star-search')
-  call minpac#add('vim-scripts/ZoomWin')
+  " Disable it since it has dely when restore the layout
+  call minpac#add('vim-scripts/ZoomWin', {'type': 'opt'})
   call minpac#add('vim-scripts/DrawIt')
   call minpac#add('vim-scripts/a.vim')
   call minpac#add('vim-scripts/YankRing.vim')
@@ -75,16 +76,18 @@ function! PackInit() abort
 
   call minpac#add('mileszs/ack.vim')
 
-  call minpac#add('psliwka/vim-smoothie')
-
   call minpac#add('timsu92/vim-easymotion')
-
-  call minpac#add('mg979/vim-visual-multi')
 
   " Align text
   call minpac#add('godlygeek/tabular')
 
-  call minpac#add('ctrlpvim/ctrlp.vim')
+  if has('python3')
+    call minpac#add('Yggdroot/LeaderF', {'do': 'LeaderInstallCExtension'})
+  else
+    call minpac#add('ctrlpvim/ctrlp.vim')
+  endif
+
+  call minpac#add('airblade/vim-gitgutter')
 
   " It does not support virtualtext in vim
   call minpac#add('neomake/neomake')
@@ -129,6 +132,20 @@ augroup END
 " e means explore
 nnoremap <silent> <Leader>e :NERDTreeToggle<CR>
 
+" Zoom / Restore window with resize
+function! s:ZoomToggle() abort
+    if exists('t:zoomed') && t:zoomed
+        execute t:zoom_winrestcmd
+        let t:zoomed = 0
+    else
+        let t:zoom_winrestcmd = winrestcmd()
+        resize
+        vertical resize
+        let t:zoomed = 1
+    endif
+endfunction
+command! ZoomToggle call s:ZoomToggle()
+nnoremap <silent> <Leader>z :ZoomToggle<CR>
 
 let g:yankring_history_dir = '$HOME/.cache/'
 
