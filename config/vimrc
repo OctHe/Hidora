@@ -29,6 +29,30 @@ function! PackInit() abort
 
   " Additional plugins here.
 
+  " vim-fugitive: Provide common git options (diff, status, add, commit, etc)
+  call minpac#add('tpope/vim-fugitive')
+  " Replace it with vim-sandwich
+  call minpac#add('tpope/vim-surround', {'type': 'opt'})
+  call minpac#add('tpope/vim-commentary')
+  call minpac#add('tpope/vim-sensible')
+  " Pairs of key mapping
+  call minpac#add('tpope/vim-unimpaired')
+  " Change variants of a word at once
+  call minpac#add('tpope/vim-abolish')
+  " Async runner.
+  call minpac#add('tpope/vim-dispatch')
+  call minpac#add('tpope/vim-repeat')
+  call minpac#add('tpope/vim-vinegar')
+  " Automatically shiftwidth and expandtab
+  call minpac#add('tpope/vim-sleuth')
+  " Run Shell commands in vim commandline.
+  call minpac#add('tpope/vim-eunuch')
+  " Auto save session
+  call minpac#add('tpope/vim-obsession')
+  call minpac#add('tpope/vim-endwise')
+  " speeddating: Use <c-a>/<c-x> to increment/decrement datas and times
+  call minpac#add('tpope/vim-speeddating')
+
   " starsearch: Enhanced star keymapping. Avoid jumping to next
   call minpac#add('vim-scripts/star-search')
   " Disable it since it has dely when restore the layout
@@ -39,14 +63,6 @@ function! PackInit() abort
   call minpac#add('vim-scripts/AutoComplPop')
   call minpac#add('vim-scripts/CCTree')
   call minpac#add('vim-scripts/Gundo', {'type': 'opt'})
-
-  " NERDTree: File explorer.
-  call minpac#add('preservim/nerdtree')
-  call minpac#add('preservim/tagbar')
-  call minpac#add('preservim/nerdcommenter')
-  call minpac#add('preservim/vim-indent-guides')
-  call minpac#add('preservim/vim-pencil')
-  call minpac#add('preservim/vimux')
 
   " vim-tmux-navigator
   " Cp the plugin from the local version if it exists. The if condition may be
@@ -82,7 +98,7 @@ function! PackInit() abort
   call minpac#add('godlygeek/tabular')
 
   if has('python3')
-    call minpac#add('Yggdroot/LeaderF', {'do': 'LeaderInstallCExtension'})
+    call minpac#add('Yggdroot/LeaderF', {'do': 'packloadall! | LeaderfInstallCExtension'})
   else
     call minpac#add('ctrlpvim/ctrlp.vim')
   endif
@@ -107,31 +123,6 @@ endfunction
 
 " ================ Plugin configuration ================
 " ---------------- Navigator ----------------
-let NERTTreeCaseSensitiveSort = 1
-let NERDTreeWinSize = 35
-
-augroup NERDTree
-  au!
-
-  " Close vim if the only window left open is a NERDTree
-  autocmd BufEnter *
-        \ if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree()
-        \ |   quit
-        \ | endif
-
-  " If another buffer tries to replace NERDTree, put it in the other window, and bring back NERDTree.
-  autocmd BufEnter *
-        \ if bufname('#') =~ 'NERD_tree_\d\+' && bufname('%') !~ 'NERD_tree_\d\+' && winnr('$') > 1
-        \ |   let buf=bufnr('%')
-        \ |   buffer#
-        \ |   execute "normal! \<C-W>w"
-        \ |   execute 'buffer'.buf
-        \ | endif
-augroup END
-
-" e means explore
-nnoremap <silent> <Leader>e :NERDTreeToggle<CR>
-
 " Zoom / Restore window with resize
 function! s:ZoomToggle() abort
     if exists('t:zoomed') && t:zoomed
@@ -164,17 +155,11 @@ let g:neoformat_enabled_python = ['isort']
 " ---------------- Completor ----------------
 let g:delimitMate_balance_matchpairs = 1
 
-let g:NERDSpaceDelims = 1
-let g:NERDRemoveExtraSpaces = 1
-
 " ---------------- VCS ----------------
 
 " ---------------- Viewer ----------------
 let g:airline#extensions#tabline#enabled = 1        " Enhanced tabline
 let g:airline#extensions#tabline#buffer_nr_show = 1 " Show buffer number
-
-let g:indent_guides_enable_on_vim_startup = 1
-let g:indent_guides_guide_size = 1
 
 " ================ Command ================
 " Define user commands for updating/cleaning the plugins.
