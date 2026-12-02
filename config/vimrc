@@ -74,9 +74,6 @@ function! PackInit() abort
     call minpac#add('christoomey/vim-tmux-navigator')
   endif
 
-  " Show git status in file tree
-  call minpac#add('xuyuanp/nerdtree-git-plugin')
-
   call minpac#add('ludovicchabant/vim-gutentags')
 
   " surround-like plugin
@@ -114,8 +111,6 @@ function! PackInit() abort
   if has('python3')
     call minpac#add('vim-autoformat/vim-autoformat', {'type': 'opt'})
   endif
-
-  call minpac#add('vim-airline/vim-airline')
 
   call minpac#add('rafi/awesome-vim-colorschemes')
 
@@ -158,8 +153,6 @@ let g:delimitMate_balance_matchpairs = 1
 " ---------------- VCS ----------------
 
 " ---------------- Viewer ----------------
-let g:airline#extensions#tabline#enabled = 1        " Enhanced tabline
-let g:airline#extensions#tabline#buffer_nr_show = 1 " Show buffer number
 
 " ================ Command ================
 " Define user commands for updating/cleaning the plugins.
