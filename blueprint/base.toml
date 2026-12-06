@@ -1,11 +1,11 @@
-name = "Hedora"
+name = "Hidora"
 description = "A personal Fedora distribution based on image-builder."
 
 # GNOME desktop
 [[packages]]
 name = "@workstation-product-environment"
 
-# GNOME mail clinet
+# GNOME mail client
 [[packages]]
 name = "evolution"
 
@@ -54,7 +54,7 @@ mode = "0644"
 user = "root"
 group = "root"
 data = '''
-{{INSERT_VIM_CONFIG}}
+{{vimrc}}
 '''
 
 # Terminal
@@ -76,7 +76,7 @@ mode = "0644"
 user = "root"
 group = "root"
 data = '''
-{{INSERT_TMUX_CONFIG}}
+{{tmux.conf}}
 '''
 
 # Development suit
