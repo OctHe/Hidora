@@ -10,7 +10,7 @@ List all types
 
     image-builder list --filter distro:fedora-43
 
-## Build
+## Build Image
 
 The blueprint file is generated from the template and predefined configuration files in 'config' directory.
 
@@ -18,13 +18,30 @@ Generate the blueprint file by running
 
     make hidora.toml
 
-## Customization
+The image-builder will generate a minimal-installer by
 
-The image-builder will generate a minimal-installer
+    make image
 
-    sudo image-builder build image-installer --distro fedora-43 --blueprint hidora.toml
+which runs `image-builder build image-installer --distro fedora-43 --blueprint hidora.toml` as root. The image type and distro can be overridden with `IMAGE=` and `DISTRO=`.
 
-## Postinstall
+## Deploy Configuration
+
+The configuration files in 'config' are copied to the home directory by
+
+    make apply
+
+If they are edited in the home directory, copy them back to the repository by
+
+    make save
+
+To use them as the default files for new users, install them to /etc/skel by
+
+    make install
+
+which asks for sudo.
+
+
+## Postinstallation
 
 After installation, install packages that dnf does not contain with flatpak. for example:
 

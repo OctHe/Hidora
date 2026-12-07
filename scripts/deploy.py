@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Deploy the config files to $HOME or /etc/skel, or save them back.
 
-    python3 deploy.py apply     config/ -> ~
-    python3 deploy.py install   config/ -> /etc/skel   (asks for sudo)
-    python3 deploy.py save      ~ -> config/
+    python3 scripts/deploy.py apply     config/ -> ~
+    python3 scripts/deploy.py install   config/ -> /etc/skel   (asks for sudo)
+    python3 scripts/deploy.py save      ~ -> config/
 """
 
 import argparse
