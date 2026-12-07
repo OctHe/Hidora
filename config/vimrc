@@ -31,10 +31,9 @@ function! PackInit() abort
 
   " vim-fugitive: Provide common git options (diff, status, add, commit, etc)
   call minpac#add('tpope/vim-fugitive')
-  " Replace it with vim-sandwich
-  call minpac#add('tpope/vim-surround', {'type': 'opt'})
+  " Archived: Replace it with vim-sandwich
+  " call minpac#add('tpope/vim-surround')
   call minpac#add('tpope/vim-commentary')
-  call minpac#add('tpope/vim-sensible')
   " Pairs of key mapping
   call minpac#add('tpope/vim-unimpaired')
   " Change variants of a word at once
@@ -55,24 +54,21 @@ function! PackInit() abort
 
   " starsearch: Enhanced star keymapping. Avoid jumping to next
   call minpac#add('vim-scripts/star-search')
-  " Disable it since it has dely when restore the layout
-  call minpac#add('vim-scripts/ZoomWin', {'type': 'opt'})
   call minpac#add('vim-scripts/DrawIt')
-  call minpac#add('vim-scripts/a.vim')
   call minpac#add('vim-scripts/YankRing.vim')
-  call minpac#add('vim-scripts/AutoComplPop')
-  call minpac#add('vim-scripts/CCTree')
-  call minpac#add('vim-scripts/Gundo', {'type': 'opt'})
+  " Archived: Disable it since it has dely when restore the layout
+  " call minpac#add('vim-scripts/ZoomWin', {'type': 'opt'})
+  " Archived: 
+  " call minpac#add('vim-scripts/AutoComplPop')
+  " call minpac#add('vim-scripts/a.vim')
+  " call minpac#add('vim-scripts/CCTree')
+  " call minpac#add('vim-scripts/Gundo')
 
-  " vim-tmux-navigator
-  " Cp the plugin from the local version if it exists. The if condition may be
-  " removed in the future
-  if isdirectory(glob('~/.local/share/tmux/plugin/vim-tmux-navigator'))
-    " Use the same file for both vim and tmux
-    call minpac#add(glob('~/.local/share/tmux/plugin/vim-tmux-navigator'))
-  else
-    call minpac#add('christoomey/vim-tmux-navigator')
-  endif
+  " vim-tmux-navigator. Tmux also uses the same plugin
+  call minpac#add('christoomey/vim-tmux-navigator')
+
+  " Completor plugin
+  call minpac#add('ervandew/supertab')
 
   call minpac#add('ludovicchabant/vim-gutentags')
 
@@ -81,14 +77,15 @@ function! PackInit() abort
 
   call minpac#add('sjl/gundo.vim')
 
-  " Replace auto-pairs with delimitMate. Disable it by default
-  call minpac#add('LunarWatcher/auto-pairs', {'type': 'opt'})
+  " Archived: Replace auto-pairs with delimitMate
+  " call minpac#add('jiangmiao/auto-pairs')
 
   " Automatic closing of quotes, parenthesis, brackets,
   call minpac#add('Raimondi/delimitMate')
 
   call minpac#add('mileszs/ack.vim')
 
+  " This fork fix the fold issue
   call minpac#add('timsu92/vim-easymotion')
 
   " Align text
@@ -111,6 +108,8 @@ function! PackInit() abort
   if has('python3')
     call minpac#add('vim-autoformat/vim-autoformat', {'type': 'opt'})
   endif
+
+  call minpac#add('vim-airline/vim-airline')
 
   call minpac#add('rafi/awesome-vim-colorschemes')
 
@@ -136,7 +135,12 @@ nnoremap <silent> <Leader>z :ZoomToggle<CR>
 let g:yankring_history_dir = '$HOME/.cache/'
 
 " ---------------- Tag and Linter ----------------
-let g:neomake_python_enabled_makers = ['pylint']
+" Only force pylint when it is installed: an explicitly enabled maker whose
+" executable is missing makes neomake throw on every run. When pylint is
+" absent, fall back to neomake's auto-detected makers (flake8 here).
+if executable('pylint')
+  let g:neomake_python_enabled_makers = ['pylint']
+endif
 
 try
   " When writing a buffer, and on normal mode changes (after 750ms).
@@ -154,13 +158,18 @@ let g:delimitMate_balance_matchpairs = 1
 
 " ---------------- Viewer ----------------
 
+let g:airline#extensions#tabline#enabled = 1        " Enhanced tabline
+let g:airline#extensions#tabline#buffer_nr_show = 1 " Show buffer number
+
+
 " ================ Command ================
 " Define user commands for updating/cleaning the plugins.
 " Each of them calls PackInit() to load minpac and register
 " the information of plugins, then performs the task.
-command! PackUpdate call PackInit() | call minpac#update()
-command! PackClean  call PackInit() | call minpac#clean()
-command! PackStatus packadd minpac | call minpac#init() | call minpac#status()
+" -bar lets `:PackUpdate | echo 'ok'` work; without it the bar is an argument.
+command! -bar PackUpdate call PackInit() | call minpac#update()
+command! -bar PackClean  call PackInit() | call minpac#clean()
+command! -bar PackStatus call PackInit() | call minpac#status()
 
 " ================ Options ================
 syntax enable                          " This enables Vim's syntax-related features.
@@ -174,7 +183,7 @@ set shiftwidth=4                       " The width of '<' and '>'
 set backspace=indent,eol,start         " Allow backspacing over everything in insert mode.
 
 set hidden                             " Hide unsaved buffer
-set smartindent                        " Do smart autoindenting
+set autoindent                         " Copy the indent of the previous line; `filetype indent on` does the rest.
 set modeline                           " Modeline is the last comment line if vim is the editor. Use `help modeline` for detail.
 set ruler                              " show the cursor position
 set wildmenu                           " display completion matches in a status line
@@ -188,6 +197,8 @@ set shell=/bin/bash                    " Use bash in vim to avoid tmp file error
 set background=dark
 
 set colorcolumn=81
+
+set termguicolors                      " Use 24-bit colors (needs a truecolor terminal).
 
 try
   " Colorscheme may use plugin

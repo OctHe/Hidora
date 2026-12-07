@@ -119,6 +119,16 @@ extension-pkg-allow-list=PyQt5,numpy
 [[packages]]
 name = "python3-isort"
 
+# Numerical computation
+[[packages]]
+name = "octave"
+
+[[packages]]
+name = "octave-communications"
+
+[[packages]]
+name = "octave-signal"
+
 # Highlight info
 [[packages]]
 name = "info"

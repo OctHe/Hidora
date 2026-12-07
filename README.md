@@ -10,17 +10,29 @@ List all types
 
     image-builder list --filter distro:fedora-43
 
-## Preinstall
+## Build
 
-The blueprint file is generated from the template and predefined configuration files in 'config' directory for lots of packages.
+The blueprint file is generated from the template and predefined configuration files in 'config' directory.
 
 Generate the blueprint file by running
 
-    python3 preinstall.py
+    make hidora.toml
 
 ## Customization
 
 The image-builder will generate a minimal-installer
 
     sudo image-builder build image-installer --distro fedora-43 --blueprint hidora.toml
+
+## Postinstall
+
+After installation, install packages that dnf does not contain with flatpak. for example:
+
+    flatpak remote-modify --enable flathub
+    flatpak install flathub md.obsidian.Obsidian
+
+## TODO
+
+- A browser that supports chromeless mode without address tab.
+
 
