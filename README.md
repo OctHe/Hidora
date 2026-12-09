@@ -5,6 +5,12 @@ built as a custom image with image-builder.
 The package is installed on Fedora Workstation, so the desktop
 environment is provided by the base system and is not a dependency.
 
+## Branches
+
+- `main`: the Modora RPM package.
+- [`ISO`](https://github.com/OctHe/Modora/tree/ISO): the last image-builder ISO
+  version.  It is no longer updated.
+
 ## Package contents
 
 The package installs `skel/` into `/etc/skel`, so every new user gets these
